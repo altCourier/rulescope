@@ -6,7 +6,6 @@ from .base import BinaryExpr, ValueType, require_number
 
 
 class ArithmeticExpr(BinaryExpr):
-    reports_value = True
 
     def _evaluate(self, context: Context) -> Value:
         left = require_number(self._left.evaluate(context), self.symbol)

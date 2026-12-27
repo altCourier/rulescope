@@ -12,8 +12,7 @@ class ValueType(Enum):
 
 
 class Expr(ABC):
-    reports_value = False  # arithmetic nodes set this to True
-
+    
     def evaluate(self, context: Context) -> Value:
         # Single entry point, so explain mode can hook in here later
         return self._evaluate(context)
