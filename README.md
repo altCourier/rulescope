@@ -1,4 +1,4 @@
-# Rule Engine
+# RuleScope
 
 [![CI](https://github.com/altCourier/rule-engine-plc/actions/workflows/ci.yml/badge.svg)](https://github.com/altCourier/rule-engine-plc/actions/workflows/ci.yml)
 
