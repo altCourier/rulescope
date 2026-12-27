@@ -1,0 +1,52 @@
+:root { color-scheme: light dark; }
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 1rem;
+  font-family: system-ui, sans-serif;
+}
+
+h1 { font-size: clamp(1.4rem, 5vw, 2rem); }
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+button { font: inherit; padding: 0.5rem 1.25rem; }
+
+/* One column on phones, two on wider screens */
+main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+}
+
+textarea, pre {
+  width: 100%;
+  height: 40vh;
+  margin: 0;
+  padding: 0.75rem;
+  overflow: auto;
+  border: 1px solid #8886;
+  border-radius: 8px;
+  font: 13px/1.5 ui-monospace, Consolas, monospace;
+}
+
+textarea { resize: vertical; }
+
+@media (min-width: 800px) {
+  main { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  textarea, pre { height: 65vh; }
+}
+
+/* 16px stops iPhones zooming in when the editor is tapped */
+@media (max-width: 799px) {
+  textarea { font-size: 16px; }
+}

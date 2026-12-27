@@ -1,7 +1,6 @@
-import shutil
-from pathlib import Path
+"""Assemble the playground into _site/."""
 
-site = Path("_site")
-site.mkdir(exist_ok=True)
-shutil.copy("web/index.html", site / "index.html")
-shutil.make_archive(str(site / "ruleengine"), "zip", "src", "ruleengine")
+import shutil
+
+shutil.copytree("web", "_site", dirs_exist_ok=True)
+shutil.make_archive("_site/ruleengine", "zip", "src", "ruleengine")

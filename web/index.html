@@ -1,79 +1,36 @@
 <!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>RuleScope Playground</title>
-<style>
-  :root { color-scheme: light dark; }
-  body { font-family: system-ui, sans-serif; margin: 0 auto; max-width: 1100px; padding: 1rem; }
-  main { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
-  textarea, pre { box-sizing: border-box; width: 100%; height: 65vh; margin: 0; padding: .75rem;
-    font: 13px/1.5 ui-monospace, Consolas, monospace; border: 1px solid #8886; border-radius: 8px; }
-  pre { overflow: auto; }
-  button { font: inherit; padding: .4rem 1.2rem; margin-right: 1rem; }
-  .bar { margin-bottom: 1rem; }
-</style>
-</head>
-<body>
-<h1>RuleScope Playground</h1>
-<p>Edit the rules and records, then press Run. Everything runs in your browser.</p>
-<div class="bar">
-  <button id="run" disabled>Loading Python…</button>
-  <label><input type="checkbox" id="explain" checked> Explain</label>
-</div>
-<main>
-<textarea id="source" spellcheck="false" aria-label="Rules and records">[INFIX_RULES]
+
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>RuleScope Playground</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  
+  <body>
+    <h1>RuleScope Playground</h1>
+    <p>Edit the rules and records, then press Run. Everything runs in your browser.</p>
+
+    <div class="toolbar">
+      <button id="run" disabled>Loading Python…</button>
+      <label><input type="checkbox" id="explain" checked> Explain</label>
+    </div>
+
+    <main>
+      <textarea id="source" spellcheck="false" aria-label="Rules and records">[INFIX_RULES]
 SCHOLARSHIP | gpa >= 3.5 and credits >= 60
 BONUS_PASS  | midterm * 0.4 + final * 0.6 >= 70
 
 [RECORDS]
 STU-01 | gpa=3.65, credits=72, midterm=80, final=85
 STU-02 | gpa=3.45, credits=45, midterm=60</textarea>
-<pre id="output" aria-live="polite"></pre>
-</main>
-<script src="https://cdn.jsdelivr.net/pyodide/v314.0.8/full/pyodide.js"></script>
-<script>
-const button = document.getElementById("run");
-const output = document.getElementById("output");
+      <pre id="output" aria-live="polite"></pre>
+    </main>
 
-const RUNNER = `
-import contextlib, io
-from ruleengine.__main__ import run
-from ruleengine.loader import load_file
+    <!-- Pyodide: the Python interpreter compiled to run in a browser -->
+    <script src="https://cdn.jsdelivr.net/pyodide/v314.0.8/full/pyodide.js"></script>
+    <script src="app.js"></script>
+  </body>
 
-with open("input.txt", "w", encoding="utf-8") as file:
-    file.write(source)
-buffer = io.StringIO()
-with contextlib.redirect_stdout(buffer):
-    run(load_file("input.txt"), show_trace)
-buffer.getvalue()
-`;
-
-async function start() {
-  const python = await loadPyodide();
-  const response = await fetch("ruleengine.zip");
-  if (!response.ok) throw new Error("Could not load ruleengine.zip");
-  python.unpackArchive(await response.arrayBuffer(), "zip");
-
-  button.onclick = () => {
-    python.globals.set("source", document.getElementById("source").value);
-    python.globals.set("show_trace", document.getElementById("explain").checked);
-    try {
-      output.textContent = python.runPython(RUNNER);
-    } catch (error) {
-      output.textContent = error.message;
-    }
-  };
-  button.disabled = false;
-  button.textContent = "Run";
-  button.click();
-}
-
-start().catch((error) => {
-  button.textContent = "Failed to load";
-  output.textContent = error.message;
-});
-</script>
-</body>
-</html>
+  </html>
