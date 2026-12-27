@@ -3,6 +3,7 @@ from dataclasses import dataclass, field
 
 from .context import Context, Value
 from .errors import ParseError, RuleEngineError
+from .infix import parse_infix
 from .parser import BOOLEANS, parse_expression, parse_number
 from .rule import Rule
 
@@ -22,10 +23,12 @@ def load_file(path: str) -> LoadedData:
     section = None
     for number, line in _logical_lines(text):
         try:
-            if line in ("[RULES]", "[RECORDS]"):
+            if line in ("[RULES]", "[INFIX_RULES]", "[RECORDS]"):
                 section = line
             elif section == "[RULES]":
-                data.rules.append(_parse_rule(line))
+                data.rules.append(_parse_rule(line, parse_expression))
+            elif section == "[INFIX_RULES]":
+                data.rules.append(_parse_rule(line, parse_infix))
             elif section == "[RECORDS]":
                 data.records.append(_parse_record(line))
             else:
@@ -63,9 +66,9 @@ def _split_line(line: str) -> tuple[str, str]:
     return name.strip(), body.strip()
 
 
-def _parse_rule(line: str) -> Rule:
+def _parse_rule(line: str, parse) -> Rule:
     name, body = _split_line(line)
-    return Rule(name, parse_expression(body))
+    return Rule(name, parse(body))
 
 
 def _parse_record(line: str) -> tuple[str, Context]:

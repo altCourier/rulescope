@@ -1,0 +1,6 @@
+[INFIX_RULES]
+SCHOLARSHIP | gpa >= 3.5 and credits >= 60
+BONUS_PASS  | midterm * 0.4 + final * 0.6 >= 70.0
+
+[RECORDS]
+STU-01 | gpa=3.65, credits=72, midterm=80, final=85
