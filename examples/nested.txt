@@ -1,0 +1,8 @@
+[RULES]
+DEEP     | AND ( OR ( > x 10 ) ( NOT ( == y 0 ) ) ) ( <= ( - x y ) 100 )
+SKIP_OR  | OR ( > x 0 ) ( > ( / 1 0 ) 1 )
+SKIP_AND | AND ( < x 0 ) ( > missing 1 )
+
+[RECORDS]
+N-01 | x=20, y=5
+N-02 | x=5, y=0

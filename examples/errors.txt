@@ -1,0 +1,11 @@
+[RULES]
+BOOL_MATH  | > ( + flag 1 ) 0
+NUM_AND    | AND score true
+RATIO      | > ( / total count ) 5
+BAD_STATIC | AND 5 true
+BROKEN     | AND ( > score 1
+
+[RECORDS]
+E-01 | flag=true, score=3, total=10, count=0
+E-02 | flag=abc
+this line is broken
