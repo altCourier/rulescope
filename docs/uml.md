@@ -19,7 +19,7 @@ classDiagram
     validate() ValueType
   }
   class CompareExpr {
-    OPERATORS : dict
+    OPERATORS
     symbol : str
     computed_value(context: Context) Value | None
     validate() ValueType
