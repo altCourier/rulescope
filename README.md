@@ -1,8 +1,14 @@
 # RuleScope
 
-[![CI](https://github.com/altCourier/rule-engine-plc/actions/workflows/ci.yml/badge.svg)](https://github.com/altCourier/rule-engine-plc/actions/workflows/ci.yml)
+[![CI](https://github.com/altCourier/rulescope/actions/workflows/ci.yml/badge.svg)](https://github.com/altCourier/rulescope/actions/workflows/ci.yml)
+[![Pages](https://github.com/altCourier/rulescope/actions/workflows/pages.yml/badge.svg)](https://github.com/altCourier/rulescope/actions/workflows/pages.yml)
+![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue)
 
-An object-oriented expression and rule evaluator in Python, started as a Programming Languages Concepts course project.
+A Python rule engine that shows how every decision was reached.
+
+## [▶ Try it in your browser](https://altcourier.github.io/rulescope/)
+
+Write your own rules and records, press **Run** and follow the evaluation. No installation needed.
 
 ## Demo
 `just explain` shows how each result was reached, including branches skipped by short-circuiting:
@@ -21,6 +27,7 @@ SCHOLARSHIP -> FALSE
 - Explain mode
 - Short-circuit `AND` / `OR`
 - Clear errors for undefined variables, division by zero, type mismatches and bad input lines
+- Interactive web playground
 
 ## Setup
 Install [uv](https://docs.astral.sh/uv/) and [just](https://github.com/casey/just).
@@ -42,6 +49,7 @@ just run examples/nested.txt    # short-circuiting
 just run examples/errors.txt    # error handling
 just explain                    # evaluation trace
 just test
+just web                        # playground at http://localhost:8000
 ```
 
 ## Rule syntax
