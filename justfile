@@ -23,3 +23,7 @@ uml:
 
 explain file="examples/input.txt":
     uv run python -m ruleengine {{file}} --explain
+
+web:
+    uv run python scripts/build_site.py
+    uv run python -m http.server -d _site
