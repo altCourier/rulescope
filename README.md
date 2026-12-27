@@ -1,40 +1,71 @@
 # Rule Engine
 
-An object-oriented expression and rule evaluator in Python (COM2043, Project 2).
+[![CI](https://github.com/altCourier/rule-engine-plc/actions/workflows/ci.yml/badge.svg)](https://github.com/altCourier/rule-engine-plc/actions/workflows/ci.yml)
 
-## Requirements
-Python 3.10+, [uv](https://docs.astral.sh/uv/) and [just](https://github.com/casey/just)
+An object-oriented expression and rule evaluator in Python, started as a Programming Languages Concepts course project.
+
+## Demo
+`just explain` shows how each result was reached, including branches skipped by short-circuiting:
+
+```
+SCHOLARSHIP -> FALSE
+  ((gpa >= 3.5) AND (credits >= 60))  => FALSE
+    (gpa >= 3.5)  => FALSE
+      gpa  => 3.45
+      3.5  => 3.5
+    (credits >= 60)  => not evaluated
+```
+
+## Features
+- Prefix and infix rule syntax
+- Explain mode
+- Short-circuit `AND` / `OR`
+- Clear errors for undefined variables, division by zero, type mismatches and bad input lines
 
 ## Setup
-You need [uv](https://docs.astral.sh/uv/) and [just](https://github.com/casey/just). uv downloads a suitable Python if you don't have one.
+Install [uv](https://docs.astral.sh/uv/) and [just](https://github.com/casey/just).
 
-Windows:
 ```
-winget install --id astral-sh.uv -e
+winget install --id astral-sh.uv -e     # Windows
 winget install --id Casey.Just -e
+
+brew install uv just                    # macOS
 ```
 
-macOS (with [Homebrew](https://brew.sh)):
-```
-brew install uv just
-```
-
-Then **open a new terminal**, go to the project folder and run:
-```
-just run
-```
-The first run creates the environment automatically.
+Then open a new terminal in the project folder.
 
 ## Usage
 ```
-just run                       # evaluates examples/input.txt
-just run examples/nested.txt   # nesting and short-circuiting
-just run examples/errors.txt   # type, runtime and input errors
+just run                        # sample rules
+just run examples/infix.txt     # infix syntax
+just run examples/nested.txt    # short-circuiting
+just run examples/errors.txt    # error handling
+just explain                    # evaluation trace
 just test
 ```
 
-## Design
-- Every expression is an `Expr` object with `evaluate`, `validate` and `to_string`.
-- `AND` and `OR` short-circuit.
-- `Rule` catches errors, so one failure never stops the run.
-- Bad input lines are reported with their line number and skipped.
+## Rule syntax
+```
+[RULES]
+SCHOLARSHIP | AND ( >= gpa 3.50 ) ( >= credits 60 )
+
+[INFIX_RULES]
+BONUS_PASS | midterm * 0.4 + final * 0.6 >= 70
+
+[RECORDS]
+STU-01 | gpa=3.65, credits=72, midterm=80, final=85
+```
+
+## How it works
+```mermaid
+flowchart LR
+    A[Input file] --> B[Loader]
+    B --> C[Prefix or infix parser]
+    C --> D[Expr tree]
+    B --> E[Context per record]
+    D --> F[Rule]
+    E --> F
+    F --> G[Result and trace]
+```
+
+See the [class diagram](docs/uml.md), which is regenerated automatically.
