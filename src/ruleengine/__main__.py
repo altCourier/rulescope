@@ -41,8 +41,10 @@ def run(data: LoadedData) -> None:
 
     print("\n=== SUMMARY ===")
     print(f"Records Evaluated : {len(data.records)}")
-    print(f"Total Rule Checks : {passed + failed + errors} "
-          f"(Passed: {passed}, Failed: {failed}, Errors: {errors})")
+    print(
+        f"Total Rule Checks : {passed + failed + errors} "
+        f"(Passed: {passed}, Failed: {failed}, Errors: {errors})"
+    )
 
 
 def main() -> int:

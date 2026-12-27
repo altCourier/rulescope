@@ -3,7 +3,7 @@ from .base import Expr, ValueType
 
 
 class NumberLiteral(Expr):
-    def __init__(self, value: int | float) -> None:
+    def __init__(self, value: float) -> None:
         self._value = value
 
     def _evaluate(self, context: Context) -> Value:

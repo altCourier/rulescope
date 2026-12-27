@@ -1,4 +1,5 @@
 import operator
+from typing import ClassVar
 
 from ..context import Context, Value
 from ..errors import ParseError, TypeMismatchError
@@ -6,7 +7,7 @@ from .base import BinaryExpr, Expr, ValueType, require_bool, require_number
 
 
 class CompareExpr(BinaryExpr):
-    OPERATORS = {
+    OPERATORS: ClassVar = {
         "==": operator.eq,
         "!=": operator.ne,
         "<": operator.lt,
@@ -29,7 +30,9 @@ class CompareExpr(BinaryExpr):
     def validate(self) -> ValueType:
         for child in (self._left, self._right):
             if child.validate() is ValueType.BOOL:
-                raise TypeMismatchError(f"'{self.symbol}' expects numbers, got a boolean")
+                raise TypeMismatchError(
+                    f"'{self.symbol}' expects numbers, got a boolean"
+                )
         return ValueType.BOOL
 
     def computed_value(self, context: Context) -> Value | None:
@@ -40,7 +43,9 @@ class LogicalExpr(BinaryExpr):
     def validate(self) -> ValueType:
         for child in (self._left, self._right):
             if child.validate() is ValueType.NUMBER:
-                raise TypeMismatchError(f"'{self.symbol}' expects booleans, got a number")
+                raise TypeMismatchError(
+                    f"'{self.symbol}' expects booleans, got a number"
+                )
         return ValueType.BOOL
 
 
@@ -48,16 +53,18 @@ class AndExpr(LogicalExpr):
     symbol = "AND"
 
     def _evaluate(self, context: Context) -> Value:
-        return (require_bool(self._left.evaluate(context), self.symbol)
-                and require_bool(self._right.evaluate(context), self.symbol))
+        return require_bool(self._left.evaluate(context), self.symbol) and require_bool(
+            self._right.evaluate(context), self.symbol
+        )
 
 
 class OrExpr(LogicalExpr):
     symbol = "OR"
 
     def _evaluate(self, context: Context) -> Value:
-        return (require_bool(self._left.evaluate(context), self.symbol)
-                or require_bool(self._right.evaluate(context), self.symbol))
+        return require_bool(self._left.evaluate(context), self.symbol) or require_bool(
+            self._right.evaluate(context), self.symbol
+        )
 
 
 class NotExpr(Expr):

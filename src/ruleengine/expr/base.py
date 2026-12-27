@@ -12,7 +12,6 @@ class ValueType(Enum):
 
 
 class Expr(ABC):
-    
     def evaluate(self, context: Context) -> Value:
         # Single entry point, so explain mode can hook in here later
         return self._evaluate(context)

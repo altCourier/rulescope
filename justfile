@@ -17,3 +17,6 @@ fmt:
     uv run ruff format .
 
 check: lint test
+
+uml:
+    uv run python scripts/make_uml.py
