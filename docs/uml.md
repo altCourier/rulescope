@@ -12,6 +12,7 @@ classDiagram
   }
   class BinaryExpr {
     symbol : str
+    children() tuple[Expr, ...]
     to_string() str
   }
   class BoolLiteral {
@@ -27,7 +28,9 @@ classDiagram
   class Context {
     get(name: str) Value
     has(name: str) bool
+    record(node: object, outcome: object) None
     set(name: str, value: Value) None
+    start_trace() dict[object, object]
   }
   class DivExpr {
     symbol : str
@@ -35,6 +38,7 @@ classDiagram
   class DivisionByZeroError {
   }
   class Expr {
+    children() tuple['Expr', ...]
     computed_value(context: Context) Value | None
     evaluate(context: Context) Value
     to_string()* str
@@ -52,6 +56,7 @@ classDiagram
     symbol : str
   }
   class NotExpr {
+    children() tuple[Expr, ...]
     to_string() str
     validate() ValueType
   }
