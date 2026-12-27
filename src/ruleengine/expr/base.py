@@ -2,7 +2,7 @@ from abc import ABC, abstractmethod
 from enum import Enum
 
 from ..context import Context, Value
-from ..errors import TypeMismatchError
+from ..errors import RuleEngineError, TypeMismatchError
 
 
 class ValueType(Enum):
@@ -13,8 +13,16 @@ class ValueType(Enum):
 
 class Expr(ABC):
     def evaluate(self, context: Context) -> Value:
-        # Single entry point, so explain mode can hook in here later
-        return self._evaluate(context)
+        try:
+            value = self._evaluate(context)
+        except RuleEngineError:
+            context.record(self, "ERROR")
+            raise
+        context.record(self, value)
+        return value
+
+    def children(self) -> tuple["Expr", ...]:
+        return ()
 
     @abstractmethod
     def _evaluate(self, context: Context) -> Value: ...
@@ -36,6 +44,9 @@ class BinaryExpr(Expr):
     def __init__(self, left: Expr, right: Expr) -> None:
         self._left = left
         self._right = right
+
+    def children(self) -> tuple[Expr, ...]:
+        return (self._left, self._right)
 
     def to_string(self) -> str:
         return f"({self._left.to_string()} {self.symbol} {self._right.to_string()})"

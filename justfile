@@ -20,3 +20,6 @@ check: lint test
 
 uml:
     uv run python scripts/make_uml.py
+
+explain file="examples/input.txt":
+    uv run python -m ruleengine {{file}} --explain

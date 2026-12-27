@@ -8,6 +8,15 @@ class Context:
 
     def __init__(self) -> None:
         self._values: dict[str, Value] = {}
+        self._trace: dict[object, object] | None = None
+
+    def start_trace(self) -> dict[object, object]:
+        self._trace = {}
+        return self._trace
+
+    def record(self, node: object, outcome: object) -> None:
+        if self._trace is not None:
+            self._trace[node] = outcome
 
     def set(self, name: str, value: Value) -> None:
         self._values[name] = value

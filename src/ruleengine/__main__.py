@@ -1,6 +1,7 @@
 import argparse
 import sys
 
+from .explain import explain
 from .loader import LoadedData, load_file
 from .rule import RuleResult
 
@@ -15,7 +16,7 @@ def format_result(result: RuleResult, width: int) -> str:
     return f"{name} -> {status.ljust(5)} (Computed: {result.computed:.2f})"
 
 
-def run(data: LoadedData) -> None:
+def run(data: LoadedData, show_trace: bool = False) -> None:
     width = max((len(rule.name) for rule in data.rules), default=0)
 
     print("=== OBJECT-ORIENTED RULE EVALUATION ENGINE ===")
@@ -30,8 +31,12 @@ def run(data: LoadedData) -> None:
     for record_id, context in data.records:
         print(f"\n[RECORD {record_id}]")
         for rule in data.rules:
+            trace = context.start_trace() if show_trace else None
             result = rule.evaluate(context)
             print(format_result(result, width))
+            if trace is not None:
+                for line in explain(rule.expr, trace):
+                    print(line)
             if result.error:
                 errors += 1
             elif result.passed:
@@ -50,6 +55,9 @@ def run(data: LoadedData) -> None:
 def main() -> int:
     parser = argparse.ArgumentParser(prog="ruleengine")
     parser.add_argument("file", help="input file with [RULES] and [RECORDS]")
+    parser.add_argument(
+        "--explain", action="store_true", help="show how each rule was evaluated"
+    )
     args = parser.parse_args()
 
     try:
@@ -58,7 +66,7 @@ def main() -> int:
         print(f"ERROR: Cannot read '{args.file}': {error}", file=sys.stderr)
         return 1
 
-    run(data)
+    run(data, args.explain)
     return 0
 
 

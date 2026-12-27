@@ -71,6 +71,9 @@ class NotExpr(Expr):
     def __init__(self, child: Expr) -> None:
         self._child = child
 
+    def children(self) -> tuple[Expr, ...]:
+        return (self._child,)
+
     def _evaluate(self, context: Context) -> Value:
         return not require_bool(self._child.evaluate(context), "NOT")
 

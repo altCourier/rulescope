@@ -2,6 +2,7 @@ from pathlib import Path
 
 import pytest
 
+from ruleengine.explain import explain
 from ruleengine.loader import load_file
 
 EXAMPLES = Path(__file__).parent.parent / "examples"
@@ -28,3 +29,12 @@ def test_bad_lines_are_reported():
     assert len(data.rules) == 3
     assert len(data.records) == 1
     assert len(data.errors) == 4
+
+
+def test_explain_marks_skipped_branch():
+    data, _ = results("input.txt")
+    context, rule = data.records[3][1], data.rules[1]
+    trace = context.start_trace()
+    rule.evaluate(context)
+    lines = list(explain(rule.expr, trace))
+    assert any("(community_service == 1)  => not evaluated" in line for line in lines)
