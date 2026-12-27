@@ -1,1 +1,19 @@
 set windows-shell := ["cmd.exe", "/c"]
+
+default:
+    @just --list
+
+run file="examples/input.txt":
+    uv run python -m ruleengine {{file}}
+
+test:
+    uv run pytest
+
+lint:
+    uv run ruff check .
+    uv run ruff format --check .
+
+fmt:
+    uv run ruff format .
+
+check: lint test
